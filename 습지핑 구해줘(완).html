@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>습지핑 구해줘!</title>
+  <style>
+    @font-face {
+      font-family: 'JUA';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_one@1.0/JUA.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'JUA', sans-serif;
+      background: linear-gradient(to bottom, #bae6fd, #bbf7d0);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+    
+    .game-container {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      padding: 20px;
+      max-width: 800px;
+      width: 100%;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      body {
+        padding: 20px;
+      }
+      .game-container {
+        padding: 30px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .game-container {
+        padding: 40px;
+      }
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+    
+    h1 {
+      font-size: 2rem;
+      color: #16a34a;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+    
+    p {
+      font-size: 1rem;
+      color: #374151;
+      margin-bottom: 15px;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 1.75rem;
+        margin-bottom: 12px;
+      }
+      p {
+        font-size: 1.125rem;
+        margin-bottom: 18px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+      }
+      h2 {
+        font-size: 2rem;
+        margin-bottom: 15px;
+      }
+      p {
+        font-size: 1.25rem;
+        margin-bottom: 20px;
+      }
+    }
+    
+    .btn {
+      font-family: 'JUA', sans-serif;
+      font-size: 1.125rem;
+      font-weight: bold;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .btn {
+        font-size: 1.25rem;
+        padding: 13px 40px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .btn {
+        font-size: 1.5rem;
+        padding: 15px 50px;
+      }
+    }
+    
+    .btn:hover {
+      transform: scale(1.05);
+    }
+    
+    .btn-green {
+      background: #22c55e;
+      color: white;
+    }
+    
+    .btn-green:hover {
+      background: #16a34a;
+    }
+    
+    .btn-blue {
+      background: #3b82f6;
+      color: white;
+    }
+    
+    .btn-purple {
+      background: #a855f7;
+      color: white;
+    }
+    
+    .btn-pink {
+      background: #ec4899;
+      color: white;
+    }
+    
+    .info-box {
+      background: #dbeafe;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px 0;
+      text-align: left;
+    }
+    
+    .info-box h3 {
+      color: #1d4ed8;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    
+    .info-box p {
+      font-size: 0.875rem;
+      margin-bottom: 8px;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .info-box {
+        padding: 25px;
+        margin: 25px 0;
+      }
+      .info-box h3 {
+        margin-bottom: 12px;
+        font-size: 1.125rem;
+      }
+      .info-box p {
+        font-size: 1rem;
+        margin-bottom: 10px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .info-box {
+        padding: 30px;
+        margin: 30px 0;
+      }
+      .info-box h3 {
+        margin-bottom: 15px;
+        font-size: 1.25rem;
+      }
+      .info-box p {
+        font-size: 1.125rem;
+        margin-bottom: 10px;
+      }
+    }
+    
+    .game-area {
+      position: relative;
+      height: 350px;
+      background: linear-gradient(to bottom, #86efac, #4ade80);
+      border-radius: 16px;
+      border: 4px solid #16a34a;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .game-area {
+        height: 250px; /* 한 화면에 보이도록 크기 조정: 300px -> 250px */
+        margin-top: 18px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .game-area {
+        height: 450px;
+        margin-top: 20px;
+      }
+    }
+    
+    .trash-item, .plant-item, .bird-item {
+      position: absolute;
+      cursor: pointer;
+      transition: transform 0.2s;
+      user-select: none;
+      pointer-events: auto;
+    }
+    
+    .plant-item {
+      cursor: pointer;
+      z-index: 10;
+    }
+    
+    .trash-item:active {
+      cursor: grabbing;
+    }
+    
+    .trash-item:hover, .plant-item:hover, .bird-item:hover {
+      transform: scale(1.1);
+    }
+    
+    .trash-box {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      border: 2px solid white;
+    }
+    
+    .trash-emoji {
+      font-size: 2rem;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .trash-emoji {
+        font-size: 2.5rem;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .trash-emoji {
+        font-size: 3rem;
+      }
+    }
+    
+    .bin {
+      position: absolute;
+      border-radius: 12px;
+      padding: 10px;
+      border: 3px solid #4b5563;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.2s;
+      min-width: 60px;
+      transform: translateX(-50%);
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .bin {
+        padding: 12px;
+        min-width: 75px;
+        border: 4px solid #4b5563;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .bin {
+        padding: 15px;
+        min-width: 90px;
+      }
+    }
+    
+    .bin:hover {
+      transform: scale(1.05);
+    }
+    
+    .bin-emoji {
+      font-size: 1.5rem;
+    }
+    
+    .bin-name {
+      font-size: 0.7rem;
+      font-weight: bold;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .bin-emoji {
+        font-size: 2rem;
+      }
+      .bin-name {
+        font-size: 0.8rem;
+        margin-top: 5px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .bin-emoji {
+        font-size: 2.5rem;
+      }
+      .bin-name {
+        font-size: 0.875rem;
+      }
+    }
+    
+    .card {
+      width: 22%;
+      height: 100px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      border-radius: 12px;
+      cursor: pointer;
+      margin: 4px;
+      transition: transform 0.2s;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .card {
+        width: 23%;
+        height: 110px;
+        font-size: 2.75rem;
+        margin: 5px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .card {
+        width: 23%;
+        height: 120px;
+        font-size: 3rem;
+        margin: 5px;
+      }
+    }
+    
+    .card:hover {
+      transform: scale(1.05);
+    }
+    
+    .card-back {
+      background: #a855f7;
+    }
+    
+    .card-front {
+      background: white;
+      border: 4px solid #a855f7;
+    }
+    
+    .sequence-box {
+      background: #fce7f3;
+      border-radius: 12px;
+      padding: 15px;
+      border: 4px solid #ec4899;
+      margin-bottom: 15px;
+    }
+    
+    .sequence-birds {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      transition: visibility 0.2s linear;
+    }
+    
+    .sequence-bird {
+      font-size: 1.75rem;
+    }
+    
+    .arrow {
+      font-size: 1rem;
+      margin: 0 3px;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .sequence-box {
+        padding: 18px;
+        margin-bottom: 18px;
+      }
+      .sequence-birds {
+        gap: 8px;
+      }
+      .sequence-bird {
+        font-size: 2rem;
+      }
+      .arrow {
+        font-size: 1.25rem;
+        margin: 0 4px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .sequence-box {
+        padding: 20px;
+        margin-bottom: 20px;
+      }
+      .sequence-birds {
+        gap: 10px;
+      }
+      .sequence-bird {
+        font-size: 2.5rem;
+      }
+      .arrow {
+        font-size: 1.5rem;
+        margin: 0 5px;
+      }
+    }
+    
+    .stats {
+      font-size: 1rem;
+      margin: 8px 0;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .stats {
+        font-size: 1.125rem;
+        margin: 9px 0;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .stats {
+        font-size: 1.25rem;
+        margin: 10px 0;
+      }
+    }
+    
+    .complete-screen {
+      text-align: center;
+      padding: 50px 0;
+    }
+    
+    .complete-emoji {
+      font-size: 3.5rem;
+      animation: bounce 1s infinite;
+    }
+    
+    .complete-title {
+      font-size: 2rem;
+      color: #16a34a;
+      margin: 20px 0;
+      line-height: 1.4;
+    }
+    
+    .complete-emojis {
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .complete-emoji {
+        font-size: 4.5rem;
+      }
+      .complete-title {
+        font-size: 2.5rem;
+        margin: 25px 0;
+      }
+      .complete-emojis {
+        font-size: 3rem;
+        margin-bottom: 25px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .complete-emoji {
+        font-size: 5rem;
+      }
+      .complete-title {
+        font-size: 3rem;
+        margin: 30px 0;
+      }
+      .complete-emojis {
+        font-size: 4rem;
+        margin-bottom: 30px;
+      }
+    }
+    
+    .success-message {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      z-index: 10000;
+      text-align: center;
+      animation: popIn 0.3s ease-out;
+    }
+    
+    .success-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 9999;
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    .success-emoji {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      animation: bounce 0.5s ease-out;
+    }
+    
+    .success-title {
+      font-size: 2rem;
+      color: #16a34a;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+    
+    .success-desc {
+      font-size: 1.25rem;
+      color: #374151;
+      margin-bottom: 0;
+    }
+    
+    @keyframes popIn {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .success-message {
+        padding: 50px;
+      }
+      .success-emoji {
+        font-size: 5rem;
+      }
+      .success-title {
+        font-size: 2.5rem;
+      }
+      .success-desc {
+        font-size: 1.5rem;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .success-message {
+        padding: 60px;
+      }
+      .success-emoji {
+        font-size: 6rem;
+      }
+      .success-title {
+        font-size: 3rem;
+      }
+      .success-desc {
+        font-size: 1.75rem;
+      }
+    }
+    
+    .hidden {
+      display: none;
+    }
+    
+    .plant-emoji {
+      font-size: 2.5rem;
+    }
+    
+    .bird-large {
+      font-size: 3rem;
+    }
+    
+    .bird-item {
+      text-align: center;
+    }
+    
+    .bird-container {
+      display: inline-block;
+      border-radius: 20px;
+      padding: 15px;
+      background: white;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    
+    .bird-border-1 {
+      border: 5px solid #3b82f6;
+    }
+    
+    .bird-border-2 {
+      border: 5px solid #ef4444;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .bird-container {
+        padding: 18px;
+        border-radius: 24px;
+      }
+      .bird-border-1, .bird-border-2 {
+        border-width: 6px;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .bird-container {
+        padding: 20px;
+        border-radius: 28px;
+      }
+      .bird-border-1, .bird-border-2 {
+        border-width: 7px;
+      }
+    }
+    
+    .bird-number {
+      background: #ec4899;
+      color: white;
+      border-radius: 12px;
+      padding: 4px 10px;
+      display: inline-block;
+      font-size: 0.7rem; /* 수정됨 */
+      font-weight: bold;
+      margin: 8px auto 0;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      white-space: nowrap;
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .bird-number {
+        padding: 5px 12px;
+        font-size: 0.8rem; /* 수정됨 */
+        margin: 10px auto 0;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .bird-number {
+        padding: 6px 14px;
+        font-size: 0.875rem; /* 수정됨 */
+        margin: 12px auto 0;
+      }
+    }
+    
+    /* 태블릿 */
+    @media (min-width: 768px) {
+      .plant-emoji {
+        font-size: 2.75rem;
+      }
+      .bird-large {
+        font-size: 3.5rem;
+      }
+    }
+    
+    /* PC */
+    @media (min-width: 1024px) {
+      .plant-emoji {
+        font-size: 3rem;
+      }
+      .bird-large {
+        font-size: 4rem;
+      }
+    }
+    
+    .stage2-area {
+      background: linear-gradient(to bottom, #fef08a, #fde047);
+      border-color: #eab308;
+    }
+    
+    .stage4-area {
+      background: linear-gradient(to bottom, #7dd3fc, #38bdf8);
+      border-color: #0284c7;
+    }
+  
+/* === Stage 4 viewport-fit overrides (CSS-only, no other code touched) === */
+@media (max-width: 767px) {
+  .game-area.stage4-area { height: 300px; } /* ensure birds area fits */
+  .sequence-box { padding: 10px; margin-bottom: 10px; }
+  .sequence-birds { gap: 4px; }
+  .sequence-bird { font-size: 1.4rem; }
+  .arrow { font-size: 0.9rem; margin: 0 2px; }
+  .bird-item .bird-large { font-size: 2.2rem; }
+  .bird-item .bird-number { font-size: 0.6rem; padding: 3px 8px; }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .game-area.stage4-area { height: 220px; } /* tablet tighter to fit */
+  .sequence-box { padding: 12px; margin-bottom: 12px; }
+  .sequence-birds { gap: 6px; }
+  .sequence-bird { font-size: 1.6rem; }
+  .arrow { font-size: 1rem; margin: 0 3px; }
+  .bird-item .bird-large { font-size: 2.4rem; }
+  .bird-item .bird-number { font-size: 0.7rem; padding: 3px 9px; }
+}
+
+@media (min-width: 1024px) {
+  .game-area.stage4-area { height: 360px; } /* desktop fits without scrolling */
+  .sequence-box { padding: 14px; margin-bottom: 12px; }
+  .sequence-birds { gap: 8px; }
+  .sequence-bird { font-size: 2rem; }
+  .arrow { font-size: 1.1rem; margin: 0 4px; }
+  .bird-item .bird-large { font-size: 3rem; }
+  .bird-item .bird-number { font-size: 0.75rem; padding: 4px 10px; }
+}
+</style>
+</head>
+<body>
+  <div class="game-container">
+    <div id="screen"></div>
+  </div>
+
+  <script>
+    const gameState = {
+      current: 'start',
+      stage1Trash: [],
+      draggedTrash: null,
+      stage2Plants: [],
+      stage2Completed: 0,
+      stage3Cards: [],
+      stage3Flipped: [],
+      stage3Matched: [],
+      stage4Birds: [],
+      stage4Sequence: [],
+      stage4UserSeq: [],
+      stage4Timer: null
+    };
+
+    const trashTypes = [
+      {emoji: '🍷', bin: '유리', color: '#bbf7d0'},
+      {emoji: '🍾', bin: '유리', color: '#bbf7d0'},
+      {emoji: '📦', bin: '종이', color: '#fef08a'},
+      {emoji: '🍌', bin: '음식물', color: '#fed7aa'},
+      {emoji: '💿', bin: '플라스틱', color: '#bfdbfe'},
+      {emoji: '📰', bin: '종이', color: '#fef08a'},
+      {emoji: '🧴', bin: '플라스틱', color: '#bfdbfe'},
+      {emoji: '🍎', bin: '음식물', color: '#fed7aa'}
+    ];
+
+    const bins = [
+      {name: '플라스틱', color: '#93c5fd', x: 12, y: 78},
+      {name: '유리', color: '#86efac', x: 36, y: 78},
+      {name: '종이', color: '#fde047', x: 60, y: 78},
+      {name: '음식물', color: '#fdba74', x: 84, y: 78}
+    ];
+
+    const birdTypes = ['🦆', '🦆', '🦢', '🦢', '🦅', '🦅', '🦉', '🦉'];
+
+    function showSuccess(stage) {
+      const messages = {
+        1: {
+          emoji: '🎉',
+          title: '1단계 성공!',
+          desc: '쓰레기 줍기 완료! 습지가 깨끗해졌어요!'
+        },
+        2: {
+          emoji: '🌱',
+          title: '2단계 성공!',
+          desc: '식물 심기 완료! 습지에 초록빛이 돌아왔어요!'
+        },
+        3: {
+          emoji: '🎊',
+          title: '3단계 성공!',
+          desc: '습지 친구들을 모두 찾았어요! 습지에 생명이 가득해요!'
+        },
+        4: {
+          emoji: '🦜',
+          title: '4단계 성공!',
+          desc: '철새들이 습지로 돌아왔어요! 완벽해요!'
+        }
+      };
+
+      const msg = messages[stage];
+      const overlay = document.createElement('div');
+      overlay.className = 'success-overlay';
+      overlay.innerHTML = `
+        <div class="success-message">
+          <div class="success-emoji">${msg.emoji}</div>
+          <div class="success-title">${msg.title}</div>
+          <div class="success-desc">${msg.desc}</div>
+        </div>
+      `;
+      document.body.appendChild(overlay);
+
+      setTimeout(() => {
+        document.body.removeChild(overlay);
+        showIntro(stage + 1);
+      }, 2000);
+    }
+
+    function render(html) {
+      document.getElementById('screen').innerHTML = html;
+    }
+
+    function showStart() {
+      if (gameState.stage4Timer) {
+        clearInterval(gameState.stage4Timer);
+        gameState.stage4Timer = null;
+      }
+      gameState.current = 'start';
+      render(`
+        <div class="text-center">
+          <h1>🌿 습지핑 구해줘! 🐸</h1>
+          <p>습지 친구들과 함께 환경을 지켜요!</p>
+          <button class="btn btn-green" onclick="showIntro(1)">게임 시작! 🎮</button>
+          <div class="info-box">
+            <h3>🎯 게임 안내</h3>
+            <p style="margin-bottom: 10px;">1단계: 🐸 개굴핑과 쓰레기 줍기</p>
+            <p style="margin-bottom: 10px;">2단계: 💧 방개핑과 식물 심기</p>
+            <p style="margin-bottom: 10px;">3단계: 🪲 두점핑과 습지 친구 찾기</p>
+            <p>4단계: 🦜 팔색핑과 철새 부르기</p>
+          </div>
+        </div>
+      `);
+    }
+
+    function showIntro(stage) {
+      const intros = {
+        1: {
+          emoji: '🐸',
+          title: '1단계: 개굴핑과 쓰레기 줍기',
+          color: '#16a34a',
+          desc: '습지에 버려진 쓰레기를 분리수거해요! 쓰레기를 드래그해서 알맞은 분리수거함에 넣어주세요.',
+          tip: '💡 팁: 플라스틱, 유리, 종이, 음식물을 잘 구분해보세요!',
+          btnClass: 'btn-green'
+        },
+        2: {
+          emoji: '💧',
+          title: '2단계: 방개핑과 식물 심기',
+          color: '#2563eb',
+          desc: '황폐해진 습지에 식물을 심어요! 움직이는 황폐한 땅을 클릭해서 식물을 심어주세요.',
+          tip: '💡 팁: 땅이 움직이니까 잘 조준해서 클릭하세요!',
+          btnClass: 'btn-blue'
+        },
+        3: {
+          emoji: '🪲',
+          title: '3단계: 두점핑과 습지 친구 찾기',
+          color: '#9333ea',
+          desc: '습지에 사는 동물 친구들을 찾아요! 같은 동물 카드를 찾아 짝을 맞춰주세요.',
+          tip: '💡 팁: 카드의 위치를 기억하면 쉬워요!',
+          btnClass: 'btn-purple'
+        },
+        4: {
+          emoji: '🦜',
+          title: '4단계: 팔색핑과 철새 부르기',
+          color: '#db2777',
+          desc: '철새들을 습지로 불러와요! 화면에 나타나는 순서를 보고 기억한 다음, 그 순서대로 철새를 클릭해주세요.',
+          tip: '💡 팁: 같은 새는 테두리 색으로 구분해요! 파란 테두리(1번), 빨간 테두리(2번)',
+          btnClass: 'btn-pink'
+        }
+      };
+
+      const intro = intros[stage];
+      render(`
+        <div class="text-center" style="padding: 30px 0;">
+          <div style="font-size: 4rem; margin-bottom: 30px;">${intro.emoji}</div>
+          <h2 style="color: ${intro.color}; margin-bottom: 20px;">${intro.title}</h2>
+          <div class="info-box">
+            <p style="margin-bottom: 20px;">${intro.desc}</p>
+            <p style="color: #1d4ed8;">${intro.tip}</p>
+          </div>
+          <button class="btn ${intro.btnClass}" onclick="startStage(${stage})">시작하기! 🎮</button>
+        </div>
+      `);
+    }
+
+    function startStage(stage) {
+      if (stage === 1) initStage1();
+      else if (stage === 2) initStage2();
+      else if (stage === 3) initStage3();
+      else if (stage === 4) initStage4();
+    }
+
+    function initStage1() {
+      gameState.current = 'stage1';
+      gameState.stage1Trash = trashTypes.map((t, i) => ({
+        id: i,
+        x: Math.random() * 70 + 5,
+        y: Math.random() * 50 + 10,
+        collected: false,
+        type: t.emoji,
+        bin: t.bin,
+        color: t.color
+      }));
+      renderStage1();
+    }
+
+    function renderStage1() {
+      const collected = gameState.stage1Trash.filter(t => t.collected).length;
+      
+      let html = `
+        <div class="text-center">
+                      <h2 style="color: #16a34a; margin-bottom: 10px;">1단계: 개굴핑과 쓰레기 줍기 🐸♻️</h2>
+          <p>쓰레기를 드래그해서 알맞은 분리수거함에 넣어요!</p>
+          <div class="stats" style="color: #2563eb;">수거: ${collected}/8</div>
+        </div>
+        <div class="game-area" id="gameArea">
+      `;
+
+      gameState.stage1Trash.forEach(trash => {
+        if (!trash.collected) {
+          html += `
+            <div class="trash-item" draggable="true" 
+                 style="left: ${trash.x}%; top: ${trash.y}%;"
+                 data-id="${trash.id}">
+              <div class="trash-box" style="background: ${trash.color};">
+                <div class="trash-emoji">${trash.type}</div>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      bins.forEach(bin => {
+        html += `
+          <div class="bin" data-bin="${bin.name}"
+               style="left: ${bin.x}%; top: ${bin.y}%; background: ${bin.color};">
+            <div class="bin-emoji">🗑️</div>
+            <div class="bin-name">${bin.name}</div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      render(html);
+
+      setupDragAndDrop();
+
+      if (collected === 8) {
+        setTimeout(() => showSuccess(1), 500);
+      }
+    }
+
+    function setupDragAndDrop() {
+      const trashItems = document.querySelectorAll('.trash-item');
+      const binElements = document.querySelectorAll('.bin');
+
+      trashItems.forEach(item => {
+        // PC 드래그 이벤트
+        item.addEventListener('dragstart', (e) => {
+          const id = parseInt(e.target.closest('.trash-item').dataset.id);
+          gameState.draggedTrash = gameState.stage1Trash.find(t => t.id === id);
+          e.dataTransfer.effectAllowed = 'move';
+        });
+
+        // 모바일/태블릿 터치 이벤트
+        let touchStartX, touchStartY;
+        let isDragging = false;
+        let draggedElement = null;
+        let originalPosition = {};
+
+        item.addEventListener('touchstart', (e) => {
+          e.preventDefault();
+          const touch = e.touches[0];
+          const draggedElement = e.target.closest('.trash-item');
+          const rect = draggedElement.getBoundingClientRect();
+          
+          // 쓰레기 중심점 계산
+          touchStartX = touch.clientX;
+          touchStartY = touch.clientY;
+          
+          const id = parseInt(draggedElement.dataset.id);
+          gameState.draggedTrash = gameState.stage1Trash.find(t => t.id === id);
+          
+          originalPosition = {
+            left: draggedElement.style.left,
+            top: draggedElement.style.top
+          };
+          
+          isDragging = true;
+          draggedElement.style.zIndex = '1000';
+          draggedElement.style.transform = 'scale(1.2)';
+        });
+
+        item.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          
+          const touch = e.touches[0];
+          const gameArea = document.getElementById('gameArea');
+          const rect = gameArea.getBoundingClientRect();
+          const draggedElement = e.target.closest('.trash-item');
+          const trashRect = draggedElement.getBoundingClientRect();
+          
+          // 터치 위치를 쓰레기 중심으로 조정
+          const centerOffsetX = trashRect.width / 2;
+          const centerOffsetY = trashRect.height / 2;
+          
+          const x = ((touch.clientX - centerOffsetX - rect.left) / rect.width) * 100;
+          const y = ((touch.clientY - centerOffsetY - rect.top) / rect.height) * 100;
+          
+          draggedElement.style.left = x + '%';
+          draggedElement.style.top = y + '%';
+        });
+
+        item.addEventListener('touchend', (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          
+          const touch = e.changedTouches[0];
+          const gameArea = document.getElementById('gameArea');
+          const rect = gameArea.getBoundingClientRect();
+          const draggedElement = e.target.closest('.trash-item');
+          
+          // 터치 위치 (쓰레기 중심)
+          const x = ((touch.clientX - rect.left) / rect.width) * 100;
+          const y = ((touch.clientY - rect.top) / rect.height) * 100;
+          
+          let collected = false;
+          binElements.forEach(bin => {
+            const binRect = bin.getBoundingClientRect();
+            const binX = ((binRect.left + binRect.width / 2 - rect.left) / rect.width) * 100;
+            const binY = ((binRect.top + binRect.height / 2 - rect.top) / rect.height) * 100;
+            
+            const distance = Math.sqrt(Math.pow(x - binX, 2) + Math.pow(y - binY, 2));
+            
+            if (distance < 15) {
+              const binName = bin.dataset.bin;
+              if (gameState.draggedTrash && gameState.draggedTrash.bin === binName) {
+                gameState.stage1Trash = gameState.stage1Trash.map(t =>
+                  t.id === gameState.draggedTrash.id ? {...t, collected: true} : t
+                );
+                collected = true;
+              }
+            }
+          });
+          
+          if (collected) {
+            renderStage1();
+          } else {
+            draggedElement.style.left = originalPosition.left;
+            draggedElement.style.top = originalPosition.top;
+          }
+          
+          draggedElement.style.zIndex = '1';
+          draggedElement.style.transform = 'scale(1)';
+          isDragging = false;
+          draggedElement = null;
+          gameState.draggedTrash = null;
+        });
+      });
+
+      binElements.forEach(bin => {
+        bin.addEventListener('dragover', (e) => {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+        });
+
+        bin.addEventListener('drop', (e) => {
+          e.preventDefault();
+          const binName = e.currentTarget.dataset.bin;
+          if (gameState.draggedTrash && gameState.draggedTrash.bin === binName) {
+            gameState.stage1Trash = gameState.stage1Trash.map(t =>
+              t.id === gameState.draggedTrash.id ? {...t, collected: true} : t
+            );
+            renderStage1();
+          }
+          gameState.draggedTrash = null;
+        });
+      });
+    }
+
+    function initStage2() {
+      gameState.current = 'stage2';
+      gameState.stage2Plants = [];
+      gameState.stage2Completed = 0;
+      
+      for (let i = 0; i < 12; i++) {
+        gameState.stage2Plants.push({
+          id: i,
+          x: (i % 4) * 22 + 10,
+          y: Math.floor(i / 4) * 25 + 15,
+          planted: false,
+          moveX: (Math.random() - 0.5) * 1.5,
+          moveY: (Math.random() - 0.5) * 1.5
+        });
+      }
+
+      renderStage2();
+      startPlantMovement();
+    }
+
+    function startPlantMovement() {
+      const interval = setInterval(() => {
+        if (gameState.current !== 'stage2') {
+          clearInterval(interval);
+          return;
+        }
+
+        gameState.stage2Plants = gameState.stage2Plants.map(p => {
+          if (p.planted) return p;
+          
+          let newX = p.x + p.moveX;
+          let newY = p.y + p.moveY;
+          let newMoveX = p.moveX;
+          let newMoveY = p.moveY;
+          
+          if (newX < 5 || newX > 80) newMoveX = -newMoveX;
+          if (newY < 10 || newY > 75) newMoveY = -newMoveY;
+          
+          return {...p, x: newX, y: newY, moveX: newMoveX, moveY: newMoveY};
+        });
+
+        // DOM 업데이트만 하고 이벤트는 다시 등록하지 않음
+        const plantItems = document.querySelectorAll('.plant-item');
+        gameState.stage2Plants.forEach((plant, idx) => {
+          if (plantItems[idx]) {
+            plantItems[idx].style.left = plant.x + '%';
+            plantItems[idx].style.top = plant.y + '%';
+            const emoji = plantItems[idx].querySelector('.plant-emoji');
+            if (emoji) {
+              emoji.textContent = plant.planted ? '🌱' : '🟤';
+            }
+          }
+        });
+      }, 50);
+    }
+
+    function renderStage2() {
+      const collected = gameState.stage2Completed;
+      
+      let html = `
+        <div class="text-center">
+                      <h2 style="color: #2563eb; margin-bottom: 10px;">2단계: 방개핑과 식물 심기 💧</h2>
+          <p>움직이는 황폐한 땅을 클릭해서 식물을 심어요!</p>
+          <div class="stats" style="color: #16a34a;">심은 식물: ${collected}/12</div>
+        </div>
+        <div class="game-area stage2-area" id="stage2Area">
+      `;
+
+      gameState.stage2Plants.forEach(plant => {
+        html += `
+          <div class="plant-item" data-plant-id="${plant.id}"
+               style="left: ${plant.x}%; top: ${plant.y}%;">
+            <div class="plant-emoji">${plant.planted ? '🌱' : '🟤'}</div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      render(html);
+      
+      // 클릭 이벤트 등록 - 한 번만
+      const stage2Area = document.getElementById('stage2Area');
+      if (stage2Area) {
+        stage2Area.addEventListener('click', (e) => {
+          const plantItem = e.target.closest('.plant-item');
+          if (plantItem) {
+            const plantId = parseInt(plantItem.dataset.plantId);
+            plantSeed(plantId);
+          }
+        });
+        
+        stage2Area.addEventListener('touchend', (e) => {
+          e.preventDefault();
+          const plantItem = e.target.closest('.plant-item');
+          if (plantItem) {
+            const plantId = parseInt(plantItem.dataset.plantId);
+            plantSeed(plantId);
+          }
+        });
+      }
+      
+      // 완료 체크
+      if (collected === 12) {
+        setTimeout(() => showIntro(3), 1000);
+      }
+    }
+
+    function plantSeed(id) {
+      const plant = gameState.stage2Plants.find(p => p.id === id);
+      if (plant && !plant.planted) {
+        plant.planted = true;
+        gameState.stage2Completed++;
+        
+        // 해당 식물만 업데이트
+        const plantItem = document.querySelector(`[data-plant-id="${id}"]`);
+        if (plantItem) {
+          const emoji = plantItem.querySelector('.plant-emoji');
+          if (emoji) {
+            emoji.textContent = '🌱';
+          }
+        }
+        
+        // 진행 상황 업데이트
+        const stats = document.querySelector('.stats');
+        if (stats) {
+          stats.textContent = `심은 식물: ${gameState.stage2Completed}/12`;
+        }
+        
+        // 완료 체크
+        if (gameState.stage2Completed === 12) {
+          setTimeout(() => showSuccess(2), 500);
+        }
+      }
+    }
+
+    function initStage3() {
+      gameState.current = 'stage3';
+      const animals = ['🦆', '🦢', '🐸', '🦎', '🐢', '🦫'];
+      gameState.stage3Cards = [...animals, ...animals]
+        .map((animal, idx) => ({id: idx, animal}))
+        .sort(() => Math.random() - 0.5);
+      gameState.stage3Flipped = [];
+      gameState.stage3Matched = [];
+      renderStage3();
+    }
+
+    function renderStage3() {
+      let html = `
+        <div class="text-center">
+                      <h2 style="color: #9333ea; margin-bottom: 10px;">3단계: 두점핑과 습지 친구 찾기 🪲</h2>
+          <p>같은 동물 카드를 찾아주세요!</p>
+          <div class="stats" style="color: #9333ea;">찾은 카드: ${gameState.stage3Matched.length}/12</div>
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+      `;
+
+      gameState.stage3Cards.forEach((card, idx) => {
+        const isFlipped = gameState.stage3Flipped.includes(idx) || gameState.stage3Matched.includes(idx);
+        html += `
+          <div class="card ${isFlipped ? 'card-front' : 'card-back'}"
+               onclick="flipCard(${idx})">
+            ${isFlipped ? card.animal : '❓'}
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      render(html);
+    }
+
+    function flipCard(idx) {
+      if (gameState.stage3Flipped.length >= 2) return;
+      if (gameState.stage3Flipped.includes(idx)) return;
+      if (gameState.stage3Matched.includes(idx)) return;
+
+      gameState.stage3Flipped.push(idx);
+      renderStage3();
+
+      if (gameState.stage3Flipped.length === 2) {
+        setTimeout(() => {
+          const [first, second] = gameState.stage3Flipped;
+          if (gameState.stage3Cards[first].animal === gameState.stage3Cards[second].animal) {
+            gameState.stage3Matched.push(first, second);
+            gameState.stage3Flipped = [];
+            
+            if (gameState.stage3Matched.length === 12) {
+              setTimeout(() => showSuccess(3), 500);
+            } else {
+              renderStage3();
+            }
+          } else {
+            gameState.stage3Flipped = [];
+            renderStage3();
+          }
+        }, 800);
+      }
+    }
+
+    function initStage4() {
+      gameState.current = 'stage4';
+      const sequence = Array.from({length: 8}, (_, i) => i).sort(() => Math.random() - 0.5);
+      
+      // 새 종류별 카운트
+      const birdNames = {
+        '🦆': ['오리1', '오리2'],
+        '🦢': ['고니1', '고니2'],
+        '🦅': ['검독수리1', '검독수리2'],
+        '🦉': ['올빼미1', '올빼미2']
+      };
+      
+      const birdCount = {'🦆': 0, '🦢': 0, '🦅': 0, '🦉': 0};
+      
+      gameState.stage4Birds = birdTypes.map((bird, i) => {
+        const currentCount = birdCount[bird];
+        const displayNumber = birdNames[bird][currentCount];
+        const borderClass = currentCount === 0 ? 'bird-border-1' : 'bird-border-2';
+        birdCount[bird]++;
+        
+        return {
+          id: i,
+          x: (i % 4) * 22 + 10,
+          y: Math.floor(i / 4) * 35 + 15, /* 위아래 간격 조정: 45->35, 시작 위치 10->15 */
+          bird: bird,
+          displayNumber: displayNumber,
+          borderClass: borderClass
+        };
+      });
+      
+      gameState.stage4Sequence = sequence;
+      gameState.stage4UserSeq = [];
+      renderStage4();
+      startStage4SequenceTimer();
+    }
+
+    function renderStage4() {
+      let sequenceHtml = '';
+      gameState.stage4Sequence.forEach((birdId, idx) => {
+        const bird = gameState.stage4Birds[birdId];
+        const isDone = gameState.stage4UserSeq.length > idx;
+        sequenceHtml += `
+          <div style="text-align: center; ${isDone ? 'opacity: 0.3;' : ''}">
+            <span class="sequence-bird">${bird.bird}</span>
+            <div style="font-size: 0.875rem; font-weight: bold; color: #ec4899; margin-top: 3px;">
+              ${bird.displayNumber}
+            </div>
+          </div>
+        `;
+        if (idx < 7) sequenceHtml += '<span class="arrow">→</span>';
+      });
+
+      let html = `
+        <div class="text-center">
+          <h2 style="color: #db2777; margin-bottom: 10px;">4단계: 팔색핑과 철새 부르기 🦜</h2>
+          <p>아래 순서대로 철새를 클릭해주세요!</p>
+          <div class="stats" style="color: #db2777;">진행: ${gameState.stage4UserSeq.length}/8</div>
+          <div class="sequence-box">
+            <div style="font-weight: bold; font-size: 1.125rem; margin-bottom: 10px;">순서를 기억하세요! 👇</div>
+            <div class="sequence-birds" id="sequence-birds-container" style="visibility: hidden;">${sequenceHtml}</div>
+          </div>
+        </div>
+        <div class="game-area stage4-area">
+      `;
+
+      gameState.stage4Birds.forEach(bird => {
+        const isDone = gameState.stage4UserSeq.includes(bird.id);
+        html += `
+          <div class="bird-item" onclick="clickBird(${bird.id})"
+               style="left: ${bird.x}%; top: ${bird.y}%; ${isDone ? 'opacity: 0.3;' : ''}">
+            <div class="bird-large">${bird.bird}</div>
+            <div class="bird-number">${bird.displayNumber}</div>
+          </div>
+        `;
+      });
+
+      html += '</div>';
+      render(html);
+    }
+
+    function startStage4SequenceTimer() {
+      if (gameState.stage4Timer) {
+        clearInterval(gameState.stage4Timer);
+      }
+
+      const showSequence = () => {
+        if (gameState.current !== 'stage4') {
+          clearInterval(gameState.stage4Timer);
+          return;
+        }
+        
+        const seqElement = document.getElementById('sequence-birds-container');
+        if (seqElement) {
+          seqElement.style.visibility = 'visible';
+        }
+        
+        setTimeout(() => {
+          if (gameState.current !== 'stage4') {
+              clearInterval(gameState.stage4Timer);
+              return;
+          }
+          const currentSeqElement = document.getElementById('sequence-birds-container');
+          if (currentSeqElement) {
+            currentSeqElement.style.visibility = 'hidden';
+          }
+        }, 3000); 
+      };
+
+      showSequence(); 
+      gameState.stage4Timer = setInterval(showSequence, 6000); 
+    }
+
+    function clickBird(id) {
+      const expectedBirdId = gameState.stage4Sequence[gameState.stage4UserSeq.length];
+      
+      if (id === expectedBirdId) {
+        gameState.stage4UserSeq.push(id);
+        
+        if (gameState.stage4UserSeq.length === 8) {
+          if (gameState.stage4Timer) {
+            clearInterval(gameState.stage4Timer);
+            gameState.stage4Timer = null;
+          }
+          setTimeout(() => {
+            const overlay = document.createElement('div');
+            overlay.className = 'success-overlay';
+            overlay.innerHTML = `
+              <div class="success-message">
+                <div class="success-emoji">🎉</div>
+                <div class="success-title">4단계 성공!</div>
+                <div class="success-desc">철새들이 습지로 돌아왔어요! 완벽해요!</div>
+              </div>
+            `;
+            document.body.appendChild(overlay);
+
+            setTimeout(() => {
+              document.body.removeChild(overlay);
+              showComplete();
+            }, 2000);
+          }, 500);
+        } else {
+          renderStage4();
+        }
+      }
+    }
+
+    function showComplete() {
+      gameState.current = 'complete';
+      render(`
+        <div class="complete-screen">
+          <div class="complete-emoji">🎉</div>
+          <h1 class="complete-title">
+            돌아왔어 우리가 바라던 습지!<br/>
+            습지핑! 대 성공~
+          </h1>
+          <div class="complete-emojis">🌿🐸💧🪲🦜</div>
+          <button class="btn btn-green" onclick="showStart()">다시 하기 🔄</button>
+        </div>
+      `);
+    }
+
+    // 게임 시작
+    showStart();
+  </script>
+</body>
+</html>
